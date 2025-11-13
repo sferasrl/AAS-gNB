@@ -1,0 +1,4 @@
+org\eclipse\digitaltwin\basyx\examples\operationdelegation\configuration\OperationConfiguration.class
+org\eclipse\digitaltwin\basyx\examples\operationdelegation\Application.class
+org\eclipse\digitaltwin\basyx\examples\operationdelegation\configuration\SecurityConfiguration.class
+org\eclipse\digitaltwin\basyx\examples\operationdelegation\controller\OperationController.class

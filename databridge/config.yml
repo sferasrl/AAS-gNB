@@ -1,0 +1,16 @@
+
+bridges:
+  - name: MQTTToMongoBridge
+    connections:
+      - type: mqtt
+        host: mosquitto
+        port: 1883
+        topic: EnvironmentalSensor/CombinedData
+        qos: 1
+      - type: mongodb
+        host: mongo
+        port: 27017
+        database: aasData
+        collection: mqttMessages
+        user: mongoAdmin
+        password: mongoPassword

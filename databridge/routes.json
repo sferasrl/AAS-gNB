@@ -1,0 +1,58 @@
+[
+    {
+        "datasource": "EnvironmentalSensorMQTT",
+        "transformers": [
+            "AverageCqiDLTransformer",
+            "AvgServedBlocksDlTransformer",
+            "AvgServedBlocksUlTransformer",
+            "RcvdSinrUlTransformer",
+            "RlcThroughputUlTransformer",
+            "RlcThroughputDlTransformer",
+            "MacCellThroughputDlTransformer",
+            "MacCellThroughputULTransformer",
+            "AvgRFPwrUsageTransformer",
+            "EnergySavingStateRF1Transformer",
+            "EnergySavingStateRF2Transformer",
+            "EnergySavingStateRF3Transformer",
+            "EnergySavingStateRF4Transformer",
+            "EnergySavingStateRF5Transformer",
+            "EnergySavingStateRF6Transformer"
+        ],
+        "datasinks": [
+            "AverageCqiDLAAS",
+            "AvgServedBlocksDlAAS",
+            "AvgServedBlocksUlAAS",
+            "RcvdSinrUlAAS",
+            "RlcThroughputUlAAS",
+            "RlcThroughputDlAAS",
+            "MacCellThroughputDlAAS",
+            "MacCellThroughputULAAS",
+            "AvgRFPwrUsageAAS",
+            "EnergySavingStateRF1AAS",
+            "EnergySavingStateRF2AAS",
+            "EnergySavingStateRF3AAS",
+            "EnergySavingStateRF4AAS",
+            "EnergySavingStateRF5AAS",
+            "EnergySavingStateRF6AAS"
+        ],
+        "datasinkMappingConfiguration":
+		{
+			"AverageCqiDLAAS": ["AverageCqiDLTransformer"],
+            "AvgServedBlocksDlAAS": ["AvgServedBlocksDlTransformer"],
+            "AvgServedBlocksUlAAS": ["AvgServedBlocksUlTransformer"],
+            "RcvdSinrUlAAS": ["RcvdSinrUlTransformer"],
+            "RlcThroughputUlAAS": ["RlcThroughputUlTransformer"],
+            "RlcThroughputDlAAS": ["RlcThroughputDlTransformer"],
+            "MacCellThroughputDlAAS": ["MacCellThroughputDlTransformer"],
+            "MacCellThroughputULAAS": ["MacCellThroughputULTransformer"],
+            "AvgRFPwrUsageAAS": ["AvgRFPwrUsageTransformer"],
+            "EnergySavingStateRF1AAS": ["EnergySavingStateRF1Transformer"],
+            "EnergySavingStateRF2AAS": ["EnergySavingStateRF2Transformer"],
+            "EnergySavingStateRF3AAS": ["EnergySavingStateRF3Transformer"],
+            "EnergySavingStateRF4AAS": ["EnergySavingStateRF4Transformer"],
+            "EnergySavingStateRF5AAS": ["EnergySavingStateRF5Transformer"],
+            "EnergySavingStateRF6AAS": ["EnergySavingStateRF6Transformer"]
+		},
+        "trigger": "event"
+    }
+]

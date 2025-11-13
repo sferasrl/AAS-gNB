@@ -1,0 +1,188 @@
+services:
+  aas-env:
+    image: eclipsebasyx/aas-environment:2.0.0-SNAPSHOT
+    container_name: aas-env
+    environment:
+      - SERVER_PORT=8081
+    volumes:
+      - ./aas:/application/aas
+      - ./basyx/aas-env.properties:/application/application.properties
+    ports:
+      - '8081:8081'
+    restart: always
+    depends_on:
+      aas-registry:
+        condition: service_healthy
+      sm-registry:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+      mosquitto:
+        condition: service_healthy
+        
+  aas-registry:
+    image: eclipsebasyx/aas-registry-log-mongodb:2.0.0-SNAPSHOT
+    container_name: aas-registry
+    ports:
+      - '8082:8080'
+    environment:
+      - SERVER_PORT=8080
+    volumes:
+      - ./basyx/aas-registry.yml:/workspace/config/application.yml
+    restart: always
+    depends_on:
+      mongo:
+        condition: service_healthy
+        
+  sm-registry:
+    image: eclipsebasyx/submodel-registry-log-mongodb:2.0.0-SNAPSHOT
+    container_name: sm-registry
+    ports:
+      - '8083:8080'
+    environment:
+      - SERVER_PORT=8080
+    volumes:
+      - ./basyx/sm-registry.yml:/workspace/config/application.yml
+    restart: always
+    depends_on:
+      mongo:
+        condition: service_healthy
+        
+  aas-discovery:
+    image: eclipsebasyx/aas-discovery:2.0.0-SNAPSHOT
+    container_name: aas-discovery
+    environment:
+      - SERVER_PORT=8081
+    volumes:
+      - ./basyx/aas-discovery.properties:/application/application.properties
+    ports:
+      - '8084:8081'
+    restart: always
+    depends_on:
+      mongo:
+        condition: service_healthy
+        
+  mongo:
+    image: mongo:4.4
+    container_name: mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongoAdmin
+      MONGO_INITDB_ROOT_PASSWORD: mongoPassword
+    restart: always
+    healthcheck:
+      test: ["CMD", "mongo", "admin", "-u", "mongoAdmin", "-p", "mongoPassword", "--eval", "db.runCommand({ ping: 1 })"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      
+  mosquitto:
+    image: eclipse-mosquitto:2.0.15
+    container_name: mosquitto
+    ports:
+      - '1883:1883'
+    volumes:
+      - ./mosquitto:/mosquitto
+    restart: always
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mosquitto_sub -p 1883 -t 'topic' -C 1 -E -i probe -W 3
+      interval: 5s
+      timeout: 10s
+      start_period: 1s
+      retries: 3
+      
+  aas-web-ui:
+    image: eclipsebasyx/aas-gui:v2-241006
+    container_name: aas-ui
+    ports:
+      - '3000:3000'
+    environment:
+      AAS_REGISTRY_PATH: http://192.168.178.46:8082/shell-descriptors
+      SUBMODEL_REGISTRY_PATH: http://192.168.178.46:8083/submodel-descriptors
+      AAS_REPO_PATH: http://192.168.178.46:8081/shells
+      SUBMODEL_REPO_PATH: http://192.168.178.46:8081/submodels
+      CD_REPO_PATH: http://192.168.178.46:8081/concept-descriptions
+      AAS_DISCOVERY_PATH: http://192.168.178.46:8084/lookup/shells
+      LOGO_PATH: Logo/Unict.jpg
+      INFLUXDB_TOKEN: >-
+        S18VeAlq042B4naMX31oqIaSGmUmOLAC-DV3VIdkxDJuAhTXLTVFEchyTSmCcUAmB7Wu94KgExzV8gJaDjzR3Q==
+      DASHBOARD_SERVICE_PATH: http://192.168.178.46:8085/api/elements
+    restart: always
+    depends_on:
+      aas-env:
+        condition: service_healthy
+    volumes:
+      - ./logo:/usr/src/app/dist/Logo
+
+  dashboard-api:
+    image: aaronzi/basyx-dashboard-api:SNAPSHOT_02
+    container_name: dashboard-api
+    platform: linux/amd64
+    ports:
+      - '8085:8085'
+    volumes:
+      - ./basyx/aas-dashboard.yml:/application.yml
+    restart: always
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mqtt-publisher:
+    build: ./mqtt-publisher
+    container_name: mqtt-publisher
+    depends_on:
+      - mosquitto
+    restart: always
+
+  databridge:
+    image: eclipsebasyx/databridge:1.0.0-SNAPSHOT
+    container_name: databridge
+    volumes:
+      - "./databridge:/usr/share/config"
+    depends_on:
+      - mosquitto
+      - aas-env
+    restart: always
+
+  influxdb:
+      image: influxdb:2
+      container_name: influxdb
+      ports:
+        - '8086:8086'
+        - '9999:9999'
+      volumes:
+        - ./influxdb/data:/var/lib/influxdb2
+        - ./influxdb/config:/etc/influxdb2
+      environment:
+        - DOCKER_INFLUXDB_INIT_MODE=setup
+        - DOCKER_INFLUXDB_INIT_USERNAME=admin
+        - DOCKER_INFLUXDB_INIT_PASSWORD=influxpassword
+        - DOCKER_INFLUXDB_INIT_ORG=basyx
+        - DOCKER_INFLUXDB_INIT_BUCKET=mqttdata
+        - DOCKER_INFLUXDB_INIT_RETENTION=30d  
+        - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=S18VeAlq042B4naMX31oqIaSGmUmOLAC-DV3VIdkxDJuAhTXLTVFEchyTSmCcUAmB7Wu94KgExzV8gJaDjzR3Q==
+      restart: always
+  telegraf:
+      image: telegraf:1.33
+      container_name: telegraf
+      volumes:
+        - ./telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:ro
+      hostname: basyx-host
+      restart: always
+      depends_on:
+        - influxdb
+  example-operation-service:
+    build:
+      context: ./exampleOperationService
+      dockerfile: Dockerfile
+    container_name: example-operation-service
+    ports:
+      - '8087:8080'
+    restart: always
+  activepart:
+    build: ./activepart
+    container_name: activepart
+    depends_on:
+      - mosquitto
+    restart: always

@@ -1,0 +1,92 @@
+[
+	{
+		"uniqueId": "AverageCqiDLTransformer",
+		"queryPath": "AverageCqiDLTransformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "AvgServedBlocksDlTransformer",
+		"queryPath": "AvgServedBlocksDlTransformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "AvgServedBlocksUlTransformer",
+		"queryPath": "AvgServedBlocksUlTransformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "RcvdSinrUlTransformer",
+		"queryPath": "RcvdSinrUlTransformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "RlcThroughputUlTransformer",
+		"queryPath": "RlcThroughputUlTransformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "RlcThroughputDlTransformer",
+		"queryPath": "RlcThroughputDlTransformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "MacCellThroughputDlTransformer",
+		"queryPath": "MacCellThroughputDlTransformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "MacCellThroughputULTransformer",
+		"queryPath": "MacCellThroughputULTransformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "AvgRFPwrUsageTransformer",
+		"queryPath": "AvgRFPwrUsageTransformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "EnergySavingStateRF1Transformer",
+		"queryPath": "EnergySavingStateRF1Transformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "EnergySavingStateRF2Transformer",
+		"queryPath": "EnergySavingStateRF2Transformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "EnergySavingStateRF3Transformer",
+		"queryPath": "EnergySavingStateRF3Transformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "EnergySavingStateRF4Transformer",
+		"queryPath": "EnergySavingStateRF4Transformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "EnergySavingStateRF5Transformer",
+		"queryPath": "EnergySavingStateRF5Transformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	},
+	{
+		"uniqueId": "EnergySavingStateRF6Transformer",
+		"queryPath": "EnergySavingStateRF6Transformer.jsonata",
+		"inputType": "JsonString",
+		"outputType": "JsonString"
+	}
+]

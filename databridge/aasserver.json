@@ -1,0 +1,92 @@
+[
+    {
+        "uniqueId": "AverageCqiDLAAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzEyMzRfMTEyMV8xMDUyXzU5NDM=",
+        "idShortPath": "AverageCqiDL",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "AvgServedBlocksDlAAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzEyMzRfMTEyMV8xMDUyXzU5NDM=",
+        "idShortPath": "AvgServedBlocksDl",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "AvgServedBlocksUlAAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzEyMzRfMTEyMV8xMDUyXzU5NDM=",
+        "idShortPath": "AvgServedBlocksUl",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "RcvdSinrUlAAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzEyMzRfMTEyMV8xMDUyXzU5NDM=",
+        "idShortPath": "RcvdSinrUl",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "RlcThroughputUlAAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzEyMzRfMTEyMV8xMDUyXzU5NDM=",
+        "idShortPath": "RlcThroughputUl",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "RlcThroughputDlAAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzEyMzRfMTEyMV8xMDUyXzU5NDM=",
+        "idShortPath": "RlcThroughputDl",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "MacCellThroughputDlAAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzEyMzRfMTEyMV8xMDUyXzU5NDM=",
+        "idShortPath": "MacCellThroughputDl",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "MacCellThroughputULAAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzEyMzRfMTEyMV8xMDUyXzU5NDM=",
+        "idShortPath": "MacCellThroughputUL",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "AvgRFPwrUsageAAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzEyMzRfMTEyMV8xMDUyXzU5NDM=",
+        "idShortPath": "AvgRFPwrUsage",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "EnergySavingStateRF1AAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzMzNDRfMTEyMV8xMDUyXzMyMDI=",
+        "idShortPath": "EnergySavingState",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "EnergySavingStateRF2AAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzQ0NDRfMTEyMV8xMDUyXzE5NTk=",
+        "idShortPath": "EnergySavingState",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "EnergySavingStateRF3AAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzU1NDRfMTEyMV8xMDUyXzQ4OTU=",
+        "idShortPath": "EnergySavingState",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "EnergySavingStateRF4AAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzcxNTRfMTEyMV8xMDUyXzY1Nzg=",
+        "idShortPath": "EnergySavingState",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "EnergySavingStateRF5AAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzgyNTRfMTEyMV8xMDUyXzA4ODA=",
+        "idShortPath": "EnergySavingState",
+        "api": "DotAAS-V3"
+    },
+    {
+        "uniqueId": "EnergySavingStateRF6AAS",
+        "submodelEndpoint": "http://host.docker.internal:8081/submodels/aHR0cHM6Ly91bmljdC5jb20vaWRzL3NtLzkzNTRfMTEyMV8xMDUyXzQyMTk=",
+        "idShortPath": "EnergySavingState",
+        "api": "DotAAS-V3"
+    }
+]
